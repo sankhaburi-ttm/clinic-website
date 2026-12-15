@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>บุคลากร - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    h1,h2,h3,.btn { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1180px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+
+    main { max-width:1180px; margin:0 auto; padding:2.5rem 1.25rem; display:grid; gap:1.75rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+
+    .toolbar { display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .filter-row { display:flex; gap:0.4rem; flex-wrap:wrap; }
+    .filter-btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:0.42rem 0.85rem; border-radius:999px; font-family:'Prompt','Sarabun',sans-serif; font-size:0.86rem; cursor:pointer; }
+    .filter-btn.active, .filter-btn:hover { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .search-box { border:1px solid var(--border); background:#fff; border-radius:10px; padding:0.48rem 0.85rem; font-size:0.92rem; min-width:230px; font-family:'Sarabun','Prompt',sans-serif; }
+
+    .section-block { display:grid; gap:1rem; }
+    .section-title { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; background:var(--card); border:1px solid var(--border); border-left:5px solid var(--mid); border-radius:12px; padding:0.85rem 1.1rem; }
+    .section-title h2 { color:var(--dark); font-size:1.18rem; }
+    .section-title span { background:var(--soft); color:var(--dark); font-size:0.82rem; font-weight:600; padding:0.2rem 0.7rem; border-radius:999px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:1rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem; box-shadow:0 5px 16px rgba(27,67,50,0.05); display:flex; align-items:flex-start; gap:0.9rem; }
+    .avatar-wrap { width:64px; height:64px; border-radius:12px; background:var(--soft); color:var(--dark); display:grid; place-items:center; font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1.1rem; flex-shrink:0; overflow:hidden; border:1px solid var(--border); position:relative; }
+    .avatar-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .card-body { display:grid; gap:0.3rem; }
+    .pill { display:inline-block; background:var(--soft); color:var(--dark); font-size:0.76rem; font-weight:600; padding:0.18rem 0.6rem; border-radius:999px; width:fit-content; }
+    .card h3 { color:var(--dark); font-size:1.05rem; }
+    .role { color:var(--text); font-size:0.92rem; font-weight:500; }
+
+    .empty { background:#fff; border:1px dashed var(--border); border-radius:12px; padding:1.5rem; text-align:center; color:var(--muted); display:none; }
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2rem; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong>
+      </a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="staff.html" class="active">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>รายชื่อและตำแหน่งบุคลากร</h1>
+      <p>งานผลิตยาแผนไทยและคลินิกแพทย์แผนไทย โรงพยาบาลสรรคบุรี จังหวัดชัยนาท</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-btn active" data-group="all">ทั้งหมด</button>
+        <button type="button" class="filter-btn" data-group="บริหาร">ผู้บริหารและกลุ่มงาน</button>
+        <button type="button" class="filter-btn" data-group="โรงผลิตยาสมุนไพร">โรงผลิตยาสมุนไพร</button>
+        <button type="button" class="filter-btn" data-group="แผนไทย">คลินิกแผนไทย</button>
+        <button type="button" class="filter-btn" data-group="แผนจีน">คลินิกแผนจีน</button>
+        <button type="button" class="filter-btn" data-group="ผู้ช่วยและสนับสนุน">ผู้ช่วยแพทย์แผนไทยและสนับสนุน</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="ค้นหาชื่อ หรือตำแหน่ง..." />
+    </div>
+
+    <div id="staffSections" class="section-block"></div>
+    <div id="emptyBox" class="empty">ไม่พบรายชื่อบุคลากรที่ตรงกับคำค้นหาหรือหมวดหมู่ที่เลือก</div>
+  </main>
+
+  <footer>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</strong>โรงพยาบาลสรรคบุรี
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    if (typeof CLINIC_INFO !== 'undefined' && CLINIC_INFO.name) {
+      document.getElementById('siteName').textContent = CLINIC_INFO.name;
+    }
+
+    // ใส่พาธรูปใน photo เช่น "images/staff/sarawoot.jpg" ได้เลย หากยังไม่ใส่จะขึ้นตัวอักษรย่อแทน
+    const STAFF_GROUPS = [
+      {
+        group: 'บริหาร',
+        title: 'ผู้บริหารและหัวหน้ากลุ่มงาน',
+        items: [
+          { name: 'นายสราวุธ ผุดผ่อง', role: 'ผู้อำนวยการโรงพยาบาลสรรคบุรี', unit: 'ผู้บริหารโรงพยาบาลสรรคบุรี', photo: 'images/e-1.jpg' },
+          { name: 'นางสาวปิยพร ชูวิทย์', role: 'หัวหน้ากลุ่มงานการแพทย์แผนไทยและแพทย์ทางเลือก', unit: 'กลุ่มงานการแพทย์แผนไทยและแพทย์ทางเลือก', photo: 'images/e-2.jpg' }
+        ]
+      },
+      {
+        group: 'โรงผลิตยาสมุนไพร',
+        title: 'โรงผลิตยาสมุนไพร',
+        items: [
+          { name: 'นางสาวแสงระวี พุ่มมูล', role: 'หัวหน้างานผลิตยาสมุนไพร', unit: 'โรงผลิตยาสมุนไพร', photo: 'images/a-1.jpg' },
+          { name: 'นางสาวธนพร อินทร์กลัด', role: 'แพทย์แผนไทยปฏิบัติการ', unit: 'ผู้รับผิดชอบดูแลงานผลิตยา', photo: 'images/a-2.jpg' },
+          { name: 'นางสาวรัชณิญา  จันทร์ศรี', role: 'นักวิชาการสาธารณสุขปฏิบัติการ', unit: 'ผู้รับผิดชอบดูแลงานผลิตยา', photo: 'images/a-3.jpg' },
+          { name: 'นางสาวเพ็ญนภา ปานเลิศ', role: 'เจ้าพนักงานพัสดุ/จัดส่ง', unit: 'ส่งเสริมและพัฒนากลุ่มผู้ปลูกสมุนไพร / คลังวัตถุดิบ / ตรวจสอบคุณภาพ', photo: 'images/a-4.jpg' },
+          { name: 'นางสาวเจนิตา  บุตรภักดี', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-5.jpg' },
+          { name: 'นางสาววีรลักษณ์  สอนคำ', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-6.jpg' },
+          { name: 'นางสาวน้ำเย็น  เรืองสังข์', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-7.jpg' },
+          { name: 'นางสาวภัสนะณันท์  โพธิ', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-8.jpg' },
+          { name: 'นางสาวฐิตาภา บัวบาน', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-9.jpg' },
+          { name: 'นางสาวเพ็ญนภา ปานเลิศ', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-10.jpg' },
+          { name: 'นายศุภรักษ์  บุญโต', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-11.jpg' },
+          { name: 'นายพงศกร จันทร์ดิษฐ์', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-12.jpg' },
+          { name: 'นายภควันต์  โพธิ์ภู่', role: 'เจ้าหน้าที่ผลิตยา', unit: 'ผลิตยาสมุนไพร', photo: 'images/a-13.jpg' },
+          { name: 'นายเสน่ห์  นิลเกตุ', role: 'เจ้าหน้าที่แปรรูป', unit: 'แปรรูปสมุนไพร', photo: 'images/a-15.jpg' },
+          { name: 'นางสาวจิราวรรณ  ยอดดำเนิน', role: 'เจ้าหน้าที่แปรรูป', unit: 'แปรรูปสมุนไพร', photo: 'images/a-14.jpg' }
+        ]
+      },
+      {
+        group: 'แผนไทย',
+        title: 'คลินิกแพทย์แผนไทย (แผนไทย)',
+        items: [
+          { name: 'นางศรุดา เพ็งสวย', role: 'รองหัวหน้ากลุ่มงานการแพทย์แผนไทยและแพทย์ทางเลือก', unit: 'คลินิกแพทย์แผนไทย', photo: 'images/staff-1.jpg' },
+          { name: 'นางชลชญา พรามนุช', role: 'แพทย์แผนไทยชำนาญการ', unit: 'แผนไทย', photo: 'images/p-3.jpg' },
+          { name: 'นางสาวเพ็ญนภา จีนเมือง', role: 'เจ้าพนักงานสาธารณสุขปฏิบัติงาน', unit: 'แผนไทย', photo: 'images/p-4.jpg' },
+          { name: 'นางสาวกานต์ชนิต พรหมแก้ว', role: 'แพทย์แผนไทย', unit: 'แผนไทย', photo: 'images/p-1.jpg' },
+          { name: 'นางสาวปนัดดา คุ้มพัก', role: 'พนักงานบริการ', unit: 'แผนไทย', photo: 'images/p-2.jpg' }
+        ]
+      },
+      {
+        group: 'แผนจีน',
+        title: 'คลินิกแพทย์แผนไทย (แผนจีน)',
+        items: [
+          { name: 'นางศรุดา เพ็งสวย', role: 'รองหัวหน้ากลุ่มงานการแพทย์แผนไทยและแพทย์ทางเลือก', unit: 'คลินิกแพทย์แผนไทย', photo: 'images/staff-1.jpg' },
+          { name: 'นางสาววรรณภา หวังสุข', role: 'แพทย์แผนจีน', unit: 'แผนจีน', photo: 'images/b-2.jpg' },
+          { name: 'นางสาวฐิตาภัทร์ พันธ์มา', role: 'แพทย์แผนจีน', unit: 'แผนจีน', photo: 'images/b-1.jpg' }
+        ]
+      },
+      {
+        group: 'ผู้ช่วยและสนับสนุน',
+        title: 'ผู้ช่วยแพทย์แผนไทยและงานสนับสนุน',
+        items: [
+          { name: '1. นายเฉลิม เอกอำไพ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-3.jpg' },
+          { name: '2. นางสาวอำไพร เสือทับ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-5.jpg' },
+          { name: '3. นางสาววรษา บุญเสริม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-2.jpg' },
+          { name: '4. นางสาวเตือนใจ เทพแก้ว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-10.jpg' },
+          { name: '5. นางสาวเพ็ญภักมน เที่ยงธรรม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-7.jpg' },
+          { name: '6. นางสาวพัสส์นันท์ เดชพุ่มไสว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-6.jpg' },
+          { name: '7. นางสาวอุษา ด้วงปาน', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-11.jpg' },
+          { name: '8. นางสาวสิริพร โพธิ์อินทร์', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-4.jpg' },
+          { name: '9. นายทนงศักดิ์ พุ่นพ่วง', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-9.jpg' },
+          { name: '10. นางจรูญลักษณ์ ดาราภา', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-12.jpg' },
+          { name: '11. นางสาวทิติมา แท่นขำ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-8.jpg' },
+        ]
+      }
+    ];
+
+    let activeGroup = 'all';
+    let searchQuery = '';
+
+    function getInitials(name) {
+      const clean = name.replace(/^\d+\.\s*/, '').replace(/^(นาย|นางสาว|นาง)\s*/, '').trim();
+      return clean.slice(0, 2) || 'พท';
+    }
+
+    function renderAvatar(p) {
+      const initials = getInitials(p.name);
+      if (!p.photo) return `<div class="avatar-wrap">${initials}</div>`;
+      return `
+        <div class="avatar-wrap">
+          <img src="${p.photo}" alt="${p.name}" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+          <span>${initials}</span>
+        </div>
+      `;
+    }
+
+    function renderStaff() {
+      const q = searchQuery.trim().toLowerCase();
+      const container = document.getElementById('staffSections');
+      const emptyBox = document.getElementById('emptyBox');
+      let totalMatched = 0;
+
+      const html = STAFF_GROUPS
+        .filter(sec => activeGroup === 'all' || sec.group === activeGroup)
+        .map(sec => {
+          const matched = sec.items.filter(person =>
+            !q ||
+            person.name.toLowerCase().includes(q) ||
+            person.role.toLowerCase().includes(q) ||
+            person.unit.toLowerCase().includes(q)
+          );
+          if (!matched.length) return '';
+          totalMatched += matched.length;
+          return `
+            <section class="section-block">
+              <div class="section-title">
+                <h2>${sec.title}</h2>
+                <span>${matched.length} รายการ</span>
+              </div>
+              <div class="grid">
+                ${matched.map(p => `
+                  <article class="card">
+                    ${renderAvatar(p)}
+                    <div class="card-body">
+                      <span class="pill">${p.unit}</span>
+                      <h3>${p.name}</h3>
+                      <div class="role">${p.role}</div>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = html;
+      emptyBox.style.display = totalMatched === 0 ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeGroup = btn.dataset.group;
+        renderStaff();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderStaff();
+    });
+
+    renderStaff();
+  </script>
+</body>
+</html>

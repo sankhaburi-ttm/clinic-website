@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จองคิวออนไลน์ - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    h1,h2,h3,.btn { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1160px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+    main { max-width:1160px; margin:0 auto; padding:2.5rem 1.25rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.5rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+    .layout { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.4rem; align-items:start; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.35rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); }
+    .poster-img { width:100%; border-radius:12px; border:1px solid var(--border); display:block; }
+    .pill { display:inline-block; background:var(--soft); color:var(--dark); font-size:0.8rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; margin-bottom:0.65rem; }
+    .card h2 { color:var(--dark); font-size:1.2rem; margin-bottom:0.5rem; }
+    .sub { color:var(--muted); font-size:0.95rem; margin-bottom:1.1rem; }
+    .rights { display:grid; gap:0.85rem; margin-bottom:1.25rem; }
+    .right-box { background:#f7fbf8; border:1px solid var(--border); border-left:4px solid var(--mid); border-radius:10px; padding:0.9rem 1rem; }
+    .right-box strong { display:block; color:var(--dark); margin-bottom:0.2rem; }
+    .right-box p { font-size:0.94rem; color:var(--text); }
+    .action-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:0.65rem 1.15rem; border-radius:10px; font-weight:600; font-size:0.95rem; transition:background 0.2s ease; }
+    .btn-primary { background:var(--dark); color:#fff; }
+    .btn-primary:hover { background:var(--mid); }
+    .btn-soft { background:var(--soft); color:var(--dark); }
+    .btn-soft:hover { background:#c7ebd0; }
+    .contact-box { background:var(--dark); color:#fff; border-radius:12px; padding:1rem 1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .contact-box span { font-size:0.9rem; color:#d8f3dc; }
+    .contact-box a { color:#fff; text-decoration:none; font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1.15rem; background:var(--mid); padding:0.45rem 0.9rem; border-radius:8px; }
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2.5rem; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png" alt="โลโก้โรงพยาบาลสรรคบุรี" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
+      </a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html" class="active">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>จองคิวออนไลน์และเงื่อนไขการใช้สิทธิ์</h1>
+      <p>โรงพยาบาลสรรคบุรี จังหวัดชัยนาท — คลินิกแพทย์แผนไทยและแพทย์ทางเลือก</p>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <img src="images/booking-poster.jpg" alt="โปสเตอร์จองคิวออนไลน์ คลินิกแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี" class="poster-img" />
+      </div>
+
+      <div class="card">
+        <span class="pill">เริ่มตั้งแต่เดือนธันวาคม 2569 เป็นต้นไป</span>
+        <h2>รายละเอียดการจองคิวและสิทธิ์การรักษา</h2>
+        <p class="sub">ตรวจสอบเงื่อนไขตามสิทธิ์ของท่านก่อนเข้ารับบริการที่คลินิกแพทย์แผนไทยและแพทย์ทางเลือก</p>
+
+        <div class="rights">
+          <div class="right-box">
+            <strong>สิทธิ์เบิกได้</strong>
+            <p>สามารถจองคิวผ่าน QR Code ได้</p>
+          </div>
+          <div class="right-box">
+            <strong>สิทธิ์ UC 30 บาท</strong>
+            <p>สามารถ Walk in มาจองคิวที่คลินิกแพทย์แผนไทย และชำระเงินเพิ่ม 150 บาท</p>
+          </div>
+          <div class="right-box">
+            <strong>สิทธิ์ประกันสังคม</strong>
+            <p>สามารถจองคิวผ่าน QR Code นี้หรือ Walk in และต้องชำระเงินเองทุกกรณี</p>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <a href="https://sankhaburihos.moph.go.th/sankhaburiwellness/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            เปิดลิงก์จองคิวออนไลน์
+          </a>
+          <a href="screening.html" class="btn btn-soft">
+            ทำแบบประเมินก่อนนวด
+          </a>
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <div><strong>ติดต่อสอบถามข้อมูลเพิ่มเติม</strong></div>
+            <span>คลินิกแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</span>
+          </div>
+          <a href="tel:0823653456">082-365-3456</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong>
+  </footer>
+  <script src="data.js"></script>
+  <script>
+    if (typeof CLINIC_INFO !== 'undefined' && CLINIC_INFO.name) {
+      document.getElementById('siteName').textContent = CLINIC_INFO.name;
+    }
+  </script>
+</body>
+</html>

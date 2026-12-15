@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ท่าฤๅษีดัดตน - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --gold:#b5891a; --gsoft:#fdf6e3; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; display:flex; flex-direction:column; min-height:100vh; }
+    h1,h3,.tbtn { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1160px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+    main { flex:1; width:100%; max-width:1160px; margin:0 auto; padding:2.5rem 1.25rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.4rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+    .tabs { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1rem; }
+    .tbtn { background:#fff; border:1px solid var(--border); padding:0.46rem 0.9rem; border-radius:999px; cursor:pointer; font-size:0.9rem; }
+    .tbtn.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.4rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); }
+    .panel h3 { color:var(--dark); font-size:1.15rem; margin-bottom:0.5rem; }
+    .ex-img { width:100%; max-width:600px; height:auto; object-fit:contain; background:#f8faf9; border:1px solid var(--border); border-radius:12px; margin:0.75rem auto 1rem; display:block; }
+    .img-err { background:#fff3cd; border:1px dashed #b5891a; color:#664d03; padding:0.75rem; border-radius:8px; margin:0.75rem 0 1rem; font-size:0.9rem; display:none; }
+    ol { padding-left:1.25rem; margin:0.7rem 0 1rem; display:grid; gap:0.35rem; }
+    .caution { background:var(--gsoft); border-left:4px solid var(--gold); padding:0.75rem 0.95rem; border-radius:8px; font-size:0.92rem; }
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:auto; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand"><img src="images/logo-1.png" alt="โลโก้โรงพยาบาลสรรคบุรี" style="width:42px; height:42px; object-fit:contain;" /><span>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span></a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html" class="active">ฤๅษีดัดตน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>คู่มือท่าฤๅษีดัดตนดูแลตนเอง</h1>
+      <p>เลือกกลุ่มอาการเพื่อดูขั้นตอนการฝึกและข้อควรระวัง</p>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+  </main>
+
+  <footer><p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong></p></footer>
+  <script src="data.js"></script>
+  <script>
+    const keys = Object.keys(EXERCISES);
+    const poseFiles = ['pose-neck', 'pose-back', 'pose-arm', 'pose-leg'];
+
+    document.getElementById('tabs').innerHTML = keys.map((k, i) => `
+      <button type="button" class="tbtn ${i === 0 ? 'active' : ''}" data-k="${k}">${EXERCISES[k].tab}</button>
+    `).join('');
+
+    function handleImgError(img, baseName) {
+      if (!img.dataset.triedPng) {
+        img.dataset.triedPng = '1';
+        img.src = 'images/' + baseName + '.png';
+      } else if (!img.dataset.triedJpeg) {
+        img.dataset.triedJpeg = '1';
+        img.src = 'images/' + baseName + '.jpeg';
+      } else {
+        img.style.display = 'none';
+        document.getElementById('img-err').style.display = 'block';
+      }
+    }
+
+    function renderEx(k) {
+      const ex = EXERCISES[k];
+      const idx = keys.indexOf(k);
+      const baseName = poseFiles[idx] || ('pose-' + k);
+      const imgSrc = 'images/' + baseName + '.jpg';
+
+      document.getElementById('panel').innerHTML = `
+        <h3>${ex.title}</h3>
+        <img src="${imgSrc}" alt="${ex.title}" class="ex-img"
+             onerror="handleImgError(this, '${baseName}')" />
+        <div id="img-err" class="img-err">
+          ⚠️ ไม่พบไฟล์รูปภาพชื่อ <strong>${baseName}</strong> ในโฟลเดอร์ images
+        </div>
+        <ol>${ex.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        <div class="caution"><strong>ข้อควรระวัง:</strong> ${ex.caution}</div>
+      `;
+    }
+
+    document.querySelectorAll('#tabs .tbtn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#tabs .tbtn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderEx(b.dataset.k);
+      };
+    });
+
+    renderEx(keys[0]);
+  </script>
+</body>
+</html>

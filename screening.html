@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ประเมินก่อนนวด - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --warn:#b91c1c; --wsoft:#fef2f2; --ok:#15803d; --osoft:#f0fdf4; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; display:flex; flex-direction:column; min-height:100vh; }
+    h1,h3,.btn { font-family:'Prompt','Sarabun',sans-serif; }
+    
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1160px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+
+    main { flex:1; width:100%; max-width:1160px; margin:0 auto; padding:2.5rem 1.25rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.4rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+
+    .box { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); }
+    .box h3 { color:var(--dark); font-size:1.08rem; margin-bottom:1rem; }
+    .checks { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.75rem; margin-bottom:1.25rem; }
+    .chk { background:#faf9f6; border:1px solid var(--border); border-radius:10px; padding:0.85rem 1rem; display:flex; align-items:flex-start; gap:0.6rem; cursor:pointer; font-size:0.95rem; transition:border-color 0.15s; }
+    .chk:hover { border-color:var(--mid); }
+    .chk input { margin-top:0.28rem; accent-color:var(--dark); cursor:pointer; }
+
+    .actions { display:flex; gap:0.65rem; flex-wrap:wrap; }
+    .btn { padding:0.6rem 1.25rem; border-radius:10px; border:1px solid var(--border); cursor:pointer; font-weight:600; font-size:0.95rem; }
+    .btn-primary { background:var(--mid); color:#fff; border-color:var(--mid); }
+    .btn-primary:hover { background:var(--dark); }
+    .btn-clear { background:#f3f8f4; color:var(--dark); }
+
+    .result { margin-top:1.25rem; padding:1.1rem 1.25rem; border-radius:12px; display:none; }
+    .result.warn { display:block; background:var(--wsoft); border-left:4px solid var(--warn); color:#7f1d1d; }
+    .result.ok { display:block; background:var(--osoft); border-left:4px solid var(--ok); color:#14532d; }
+
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:auto; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png"style="width:42px; height:42px; object-fit:contain;" />
+        <span>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
+      </a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html" class="active">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>แบบประเมินความพร้อมและข้อควรระวังก่อนนวด</h1>
+      <p>เลือกอาการหรือภาวะสุขภาพที่ตรงกับคุณเพื่อดูคำแนะนำเบื้องต้น</p>
+    </div>
+
+    <div class="box">
+      <h3>ทำเครื่องหมายเลือกข้อที่ตรงกับคุณ:</h3>
+      <div class="checks" id="checks">
+        <label class="chk"><input type="checkbox" value="มีไข้สูงหรือติดเชื้อเฉียบพลัน"><span>มีไข้สูงหรือติดเชื้อเฉียบพลัน</span></label>
+        <label class="chk"><input type="checkbox" value="กระดูกหัก ข้อเคลื่อน หรือแผลเปิด/ผื่นอักเสบบริเวณที่จะนวด"><span>กระดูกหัก ข้อเคลื่อน หรือแผลเปิด/ผื่นอักเสบบริเวณที่จะนวด</span></label>
+        <label class="chk"><input type="checkbox" value="ปวดบวมแดงร้อนผิดปกติที่ขา หรือสงสัยลิ่มเลือดอุดตัน"><span>ปวดบวมแดงร้อนผิดปกติที่ขา หรือสงสัยลิ่มเลือดอุดตัน</span></label>
+        <label class="chk"><input type="checkbox" value="ความดันโลหิตสูงหรือโรคหัวใจ"><span>ความดันโลหิตสูงหรือโรคหัวใจ</span></label>
+        <label class="chk"><input type="checkbox" value="ตั้งครรภ์ หรืออยู่ระหว่างหลังคลอด"><span>ตั้งครรภ์ หรืออยู่ระหว่างหลังคลอด</span></label>
+        <label class="chk"><input type="checkbox" value="รับประทานยาละลายลิ่มเลือด หรือมีภาวะกระดูกพรุน"><span>รับประทานยาละลายลิ่มเลือด หรือมีภาวะกระดูกพรุน</span></label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="evaluateForm()">ประเมินความพร้อม</button>
+        <button type="button" class="btn btn-clear" onclick="clearForm()">ล้างตัวเลือก</button>
+      </div>
+
+      <div id="resultBox" class="result"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong></p>
+  </footer>
+
+  <script>
+    function evaluateForm() {
+      const checked = Array.from(document.querySelectorAll('#checks input:checked')).map(el => el.value);
+      const box = document.getElementById('resultBox');
+      if (checked.length > 0) {
+        box.className = 'result warn';
+        box.innerHTML = `<strong>ข้อควรระวังก่อนเข้ารับบริการ:</strong><br>ท่านมีภาวะที่ต้องได้รับการประเมินโดยแพทย์แผนไทยอย่างใกล้ชิด (${checked.join(', ')}) กรุณาแจ้งเจ้าหน้าที่ก่อนรับบริการทุกครั้ง`;
+      } else {
+        box.className = 'result ok';
+        box.innerHTML = `<strong>เบื้องต้นไม่พบข้อห้ามเร่งด่วน:</strong><br>ท่านสามารถเข้ารับบริการนวดเพื่อสุขภาพได้ ทั้งนี้ควรแจ้งข้อมูลสุขภาพทั่วไปให้ผู้ให้บริการทราบก่อนเริ่มนวด`;
+      }
+    }
+
+    function clearForm() {
+      document.querySelectorAll('#checks input').forEach(el => el.checked = false);
+      const box = document.getElementById('resultBox');
+      box.className = 'result';
+      box.innerHTML = '';
+    }
+  </script>
+</body>
+</html>

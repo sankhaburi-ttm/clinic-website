@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โครงสร้างบุคลากร - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --line:#2d6a4f; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    h1,h2,h3,.btn { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1440px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+
+    main { max-width:1440px; margin:0 auto; padding:2rem 1.25rem 3rem; display:grid; gap:1.5rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; }
+    .head h1 { color:var(--dark); font-size:1.5rem; }
+    .head p { color:var(--muted); font-size:0.95rem; }
+
+    .chart-scroll { overflow-x:auto; padding-bottom:1rem; }
+    .org-tree { min-width:1360px; display:flex; flex-direction:column; align-items:center; }
+
+    .node {
+      background:var(--card);
+      border:1.5px solid var(--border);
+      border-radius:12px;
+      padding:0.75rem 1.1rem;
+      text-align:center;
+      box-shadow:0 6px 18px rgba(27,67,50,0.06);
+      position:relative;
+    }
+    .node.top {
+      background:linear-gradient(135deg,var(--dark),var(--mid));
+      color:#fff;
+      border:none;
+      min-width:320px;
+    }
+    .node.top .role { color:#e9f5ec; }
+    .node.head-node {
+      background:#f0f8f2;
+      border-color:var(--mid);
+      min-width:340px;
+    }
+    .node.branch-node {
+      background:var(--dark);
+      color:#fff;
+      border:none;
+      font-family:'Prompt','Sarabun',sans-serif;
+      font-weight:600;
+      font-size:1.05rem;
+      min-width:240px;
+    }
+    .node.lead-node {
+      background:#f7fbf8;
+      border-left:4px solid var(--mid);
+      min-width:260px;
+    }
+    .node .name { font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1rem; }
+    .node:not(.top):not(.branch-node) .name { color:var(--dark); }
+    .node .role { font-size:0.85rem; color:var(--muted); margin-top:0.15rem; }
+
+    .v-line { width:2px; height:22px; background:var(--line); margin:0 auto; }
+    .v-line.short { height:16px; }
+
+    .split-row {
+      display:grid;
+      grid-template-columns:1.05fr 1.25fr;
+      gap:1.5rem;
+      width:100%;
+      position:relative;
+      padding-top:20px;
+    }
+    .split-row::before {
+      content:"";
+      position:absolute;
+      top:0;
+      left:23.5%;
+      right:27.5%;
+      height:2px;
+      background:var(--line);
+    }
+    .col-branch {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      position:relative;
+    }
+    .col-branch::before {
+      content:"";
+      position:absolute;
+      top:-20px;
+      width:2px;
+      height:20px;
+      background:var(--line);
+    }
+
+    .units-grid {
+      display:grid;
+      gap:0.75rem;
+      width:100%;
+      position:relative;
+      padding-top:18px;
+    }
+    .units-grid.two-col { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .units-grid.three-col { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+
+    .units-grid::before {
+      content:"";
+      position:absolute;
+      top:0;
+      left:16.6%;
+      right:16.6%;
+      height:2px;
+      background:var(--line);
+    }
+    .units-grid.two-col::before {
+      left:25%;
+      right:25%;
+    }
+
+    .unit-col {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      position:relative;
+    }
+    .unit-col::before {
+      content:"";
+      position:absolute;
+      top:-18px;
+      width:2px;
+      height:18px;
+      background:var(--line);
+    }
+
+    .unit-box {
+      width:100%;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:0.7rem;
+      box-shadow:0 4px 14px rgba(27,67,50,0.05);
+    }
+    .unit-title {
+      background:var(--soft);
+      color:var(--dark);
+      font-family:'Prompt','Sarabun',sans-serif;
+      font-weight:600;
+      font-size:0.84rem;
+      text-align:center;
+      padding:0.35rem 0.45rem;
+      border-radius:8px;
+      margin-bottom:0.55rem;
+    }
+    .staff-card {
+      background:#fcfdfc;
+      border:1px solid #e6eee8;
+      border-radius:8px;
+      padding:0.45rem 0.55rem;
+      margin-bottom:0.45rem;
+      font-size:0.84rem;
+      text-align:left;
+    }
+    .staff-card:last-child { margin-bottom:0; }
+    .staff-card strong { display:block; color:var(--text); font-weight:600; line-height:1.35; }
+    .staff-card span { display:block; color:var(--muted); font-size:0.77rem; line-height:1.35; margin-top:0.1rem; }
+
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
+      </a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html" class="active">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>แผนผังโครงสร้างงานผลิตยาแผนไทยและคลินิกแพทย์แผนไทย</h1>
+      <p>โรงพยาบาลสรรคบุรี จังหวัดชัยนาท — แผนผังสายการบังคับบัญชาและหน่วยงานย่อย</p>
+    </div>
+
+    <div class="chart-scroll">
+      <div class="org-tree">
+        <div class="node top">
+          <div class="name">นายสราวุธ ผุดผ่อง</div>
+          <div class="role">ผู้อำนวยการโรงพยาบาลสรรคบุรี</div>
+        </div>
+        <div class="v-line"></div>
+
+        <div class="node head-node">
+          <div class="name">นางสาวปิยพร ชูวิทย์</div>
+          <div class="role">หัวหน้ากลุ่มงานการแพทย์แผนไทยและแพทย์ทางเลือก</div>
+        </div>
+        <div class="v-line"></div>
+
+        <div class="split-row">
+          <div class="col-branch">
+            <div class="node branch-node">โรงผลิตยาสมุนไพร</div>
+            <div class="v-line short"></div>
+            <div class="node lead-node">
+              <div class="name">นางสาวแสงระวี พุ่มมูล</div>
+              <div class="role">หัวหน้างานผลิตยาสมุนไพร</div>
+            </div>
+            <div class="v-line short"></div>
+
+            <div class="units-grid two-col">
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="staff-card">
+                    <strong>นางสาวธนพร อินทร์กลัด</strong>
+                    <span>แพทย์แผนไทยปฏิบัติการ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="staff-card">
+                    <strong>นางสาวรัชนิฎา จันทร์ศรี</strong>
+                    <span>นักวิชาการสาธารณสุขปฏิบัติการ</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="units-grid three-col">
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">ส่งเสริมกลุ่มผู้ปลูก / คลัง / ตรวจคุณภาพ</div>
+                  <div class="staff-card">
+                    <strong>นางสาวเพ็ญนภา ปานเลิศ</strong>
+                    <span>เจ้าพนักงานพัสดุ/จัดส่ง</span>
+                  </div>
+                </div>
+              </div>
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">ผลิตยาสมุนไพร</div>
+                  <div class="staff-card"><strong>นางสาวเจนิตา  บุตรภักดี</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นางสาววีรลักษณ์  สอนคำ</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นางสาวน้ำเย็น  เรืองสังข์</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นางสาวภัสนะณันท์  โพธิ</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นางสาวฐิตาภา บัวบาน</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นางสาวเพ็ญนภา ปานเลิศ</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นายศุภรักษ์  บุญโต</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นายพงศกร จันทร์ดิษฐ์</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                  <div class="staff-card"><strong>นายภควันต์  โพธิ์ภู่</strong><span>เจ้าหน้าที่ผลิตยา</span></div>
+                </div>
+              </div>
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">แปรรูปสมุนไพร</div>
+                  <div class="staff-card"><strong>นายเสน่ห์  นิลเกตุ</strong><span>เจ้าหน้าที่แปรรูป</span></div>
+                  <div class="staff-card"><strong>นางสาวจิราวรรณ  ยอดดำเนิน</strong><span>เจ้าหน้าที่แปรรูป</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-branch">
+            <div class="node branch-node">คลินิกแพทย์แผนไทย</div>
+            <div class="v-line short"></div>
+            <div class="node lead-node">
+              <div class="name">นางศรุดา เพ็งสวย</div>
+              <div class="role">รองหัวหน้ากลุ่มงานแพทย์แผนไทยและแพทย์ทางเลือก</div>
+            </div>
+            <div class="v-line short"></div>
+
+            <div class="units-grid three-col">
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">แผนไทย</div>
+                  <div class="staff-card"><strong>นางชลชญา พรามนุช</strong><span>แพทย์แผนไทยชำนาญการ</span></div>
+                  <div class="staff-card"><strong>นางสาวเพ็ญนภา จีนเมือง</strong><span>เจ้าพนักงานสาธารณสุขปฏิบัติงาน</span></div>
+                  <div class="staff-card"><strong>นางสาวกานต์ชนิต พรหมแก้ว</strong><span>แพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวปนัดดา คุ้มพัก</strong><span>พนักงานบริการ</span></div>
+                </div>
+              </div>
+
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">แผนจีน</div>
+                  <div class="staff-card"><strong>นางสาววรรณภา หวังสุข</strong><span>แพทย์แผนจีน</span></div>
+                  <div class="staff-card"><strong>นางสาวฐิตาภัทร์ พันธ์มา</strong><span>แพทย์แผนจีน</span></div>
+                </div>
+              </div>
+
+              <div class="unit-col">
+                <div class="unit-box">
+                  <div class="unit-title">ผู้ช่วยแพทย์แผนไทย</div>
+                  <div class="staff-card"><strong>นายเฉลิม เอกอำไพ</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวอำไพร เสือทับ</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาววรษา บุญเสริม</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวเตือนใจ เทพแก้ว</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวเพ็ญภักมน เที่ยงธรรม</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวพัสส์นันท์ เดชพุ่มไสว</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวอุษา ด้วงปาน</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวสิริพร โพธิ์อินทร์</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นายทนงศักดิ์ หุ่นพ่วง</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางจรูญลักษณ์ ดาราภา</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                  <div class="staff-card"><strong>นางสาวทิติมา แท่นขำ</strong><span>ผู้ช่วยแพทย์แผนไทย</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong>
+  </footer>
+  <script src="data.js"></script>
+  <script>
+    if (typeof CLINIC_INFO !== 'undefined' && CLINIC_INFO.name) {
+      document.getElementById('siteName').textContent = CLINIC_INFO.name;
+    }
+  </script>
+</body>
+</html>

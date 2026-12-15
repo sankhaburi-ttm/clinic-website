@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังความรู้ - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    h1,h3,.btn,.fbtn { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1160px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+    main { max-width:1160px; margin:0 auto; padding:2.5rem 1.25rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.4rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+    .bar { display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:space-between; align-items:center; margin-bottom:1.3rem; }
+    .filters { display:flex; flex-wrap:wrap; gap:0.45rem; }
+    .fbtn { background:#fff; border:1px solid var(--border); padding:0.45rem 0.9rem; border-radius:999px; cursor:pointer; font-size:0.9rem; }
+    .fbtn.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .search { padding:0.48rem 0.85rem; border-radius:10px; border:1px solid var(--border); background:#fff; min-width:220px; font-family:inherit; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.2rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); }
+    .thumb { width:100%; height:165px; object-fit:cover; border-radius:10px; margin-bottom:0.65rem; }
+    .pill { display:inline-block; background:var(--soft); color:var(--dark); font-size:0.78rem; font-weight:600; padding:0.2rem 0.65rem; border-radius:999px; margin-bottom:0.45rem; }
+    .card h3 { color:var(--dark); font-size:1.1rem; margin-bottom:0.3rem; }
+    .card p { color:var(--muted); font-size:0.94rem; }
+    .btn { background:#eef7f0; color:var(--dark); border:1px solid var(--border); padding:0.55rem 1rem; border-radius:10px; cursor:pointer; font-weight:600; }
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.55); display:none; align-items:center; justify-content:center; padding:1rem; z-index:100; }
+    .modal-bg.open { display:flex; }
+    .modal { background:#fff; border-radius:var(--radius); max-width:600px; width:100%; max-height:86vh; overflow-y:auto; padding:1.4rem; }
+    .modal-h { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--border); padding-bottom:0.75rem; margin-bottom:1rem; }
+    .modal-img { width:100%; max-height:240px; object-fit:cover; border-radius:10px; margin-bottom:0.85rem; }
+    .close { background:#faf9f6; border:1px solid var(--border); border-radius:8px; padding:0.25rem 0.6rem; cursor:pointer; font-weight:700; }
+    .modal p { margin-bottom:0.65rem; }
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2.5rem; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand"><img src="images/logo-1.png" style="width:42px; height:42px; object-fit:contain;" /><span>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span></a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html" class="active">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>คลังความรู้การแพทย์แผนไทย</h1>
+      <p>เลือกหมวดหมู่หรือค้นหาเรื่องที่สนใจ แล้วกดอ่านฉบับเต็ม</p>
+    </div>
+    <div class="bar">
+      <div class="filters" id="filters">
+        <button class="fbtn active" data-cat="all">ทั้งหมด</button>
+        <button class="fbtn" data-cat="wellness">นวดเพื่อสุขภาพ</button>
+        <button class="fbtn" data-cat="therapy">นวดเพื่อการรักษา</button>
+        <button class="fbtn" data-cat="herbs">สมุนไพรและลูกประคบ</button>
+        <button class="fbtn" data-cat="aftercare">การดูแลหลังนวด</button>
+        <button class="fbtn" data-cat="herbal-steam">การอบสมุนไพร</button>
+        <button class="fbtn" data-cat="traditional-chinese-medicine">การแพทย์แผนจีน</button>
+        <button class="fbtn" data-cat="postpartum-care">การดูแลหลังคลอดและอยู่ไฟ</button>
+        <button class="fbtn" data-cat="acupuncture">การฝังเข็มรักษาโรคอะไรได้บ้าง และเหมาะกับใคร?</button>
+      </div>
+      <input type="text" id="search" class="search" placeholder="ค้นหาหัวข้อ..." />
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <div class="modal-h"><div><span class="pill" id="mTag"></span><h3 id="mTitle"></h3></div><button type="button" class="close" id="mClose">✕</button></div>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <footer><p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong></p></footer>
+  <script src="data.js"></script>
+  <script>
+    let cat = 'all', q = '';
+    const grid = document.getElementById('grid');
+    function draw() {
+      const term = q.trim().toLowerCase();
+      const list = ARTICLES.filter(a => (cat === 'all' || a.cat === cat) && (!term || a.title.toLowerCase().includes(term) || a.summary.toLowerCase().includes(term)));
+      grid.innerHTML = list.length ? list.map(a => `
+        <article class="card">
+          <div>
+            ${a.photo ? `<img src="${a.photo}" alt="${a.title}" class="thumb" onerror="this.style.display='none';" />` : ''}
+            <span class="pill">${a.catLabel}</span>
+            <h3>${a.title}</h3>
+            <p>${a.summary}</p>
+          </div>
+          <div><button type="button" class="btn" onclick="openArt(${a.id})">อ่านฉบับเต็ม</button></div>
+        </article>
+      `).join('') : '<div class="card"><p>ไม่พบบทความ</p></div>';
+    }
+    window.openArt = id => {
+      const a = ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('mTag').textContent = a.catLabel;
+      document.getElementById('mTitle').textContent = a.title;
+      const imgHtml = a.photo ? `<img src="${a.photo}" alt="${a.title}" class="modal-img" onerror="this.style.display='none';" />` : '';
+      document.getElementById('mBody').innerHTML = imgHtml + a.body.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('modalBg').classList.add('open');
+    };
+    document.querySelectorAll('#filters .fbtn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('#filters .fbtn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        cat = b.dataset.cat;
+        draw();
+      };
+    });
+    document.getElementById('search').oninput = e => { q = e.target.value; draw(); };
+    document.getElementById('mClose').onclick = () => document.getElementById('modalBg').classList.remove('open');
+    document.getElementById('modalBg').onclick = e => { if (e.target.id === 'modalBg') e.currentTarget.classList.remove('open'); };
+    draw();
+  </script>
+</body>
+</html>
