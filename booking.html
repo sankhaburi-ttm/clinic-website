@@ -21,25 +21,34 @@
     .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.5rem; }
     .head h1 { color:var(--dark); font-size:1.55rem; }
     .head p { color:var(--muted); }
+    
+    /* จัดเลย์เอาต์เป็น 2 คอลัมน์ ซ้าย-ขวา */
     .layout { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:1.4rem; align-items:start; }
+    
     .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.35rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); }
-    .poster-img { width:100%; border-radius:12px; border:1px solid var(--border); display:block; }
     .pill { display:inline-block; background:var(--soft); color:var(--dark); font-size:0.8rem; font-weight:600; padding:0.25rem 0.75rem; border-radius:999px; margin-bottom:0.65rem; }
     .card h2 { color:var(--dark); font-size:1.2rem; margin-bottom:0.5rem; }
     .sub { color:var(--muted); font-size:0.95rem; margin-bottom:1.1rem; }
-    .rights { display:grid; gap:0.85rem; margin-bottom:1.25rem; }
+    .rights { display:grid; gap:0.85rem; }
     .right-box { background:#f7fbf8; border:1px solid var(--border); border-left:4px solid var(--mid); border-radius:10px; padding:0.9rem 1rem; }
     .right-box strong { display:block; color:var(--dark); margin-bottom:0.2rem; }
     .right-box p { font-size:0.94rem; color:var(--text); }
-    .action-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+    .action-row { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1.25rem; }
     .btn { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; padding:0.65rem 1.15rem; border-radius:10px; font-weight:600; font-size:0.95rem; transition:background 0.2s ease; }
     .btn-primary { background:var(--dark); color:#fff; }
     .btn-primary:hover { background:var(--mid); }
     .btn-soft { background:var(--soft); color:var(--dark); }
     .btn-soft:hover { background:#c7ebd0; }
-    .contact-box { background:var(--dark); color:#fff; border-radius:12px; padding:1rem 1.15rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
-    .contact-box span { font-size:0.9rem; color:#d8f3dc; }
-    .contact-box a { color:#fff; text-decoration:none; font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1.15rem; background:var(--mid); padding:0.45rem 0.9rem; border-radius:8px; }
+
+    /* กล่องติดต่อสอบถามแบบยาวเต็มความกว้าง */
+    .contact-box { width:100%; margin-top:1.4rem; background:var(--dark); color:#fff; border-radius:var(--radius); padding:1.15rem 1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; box-shadow:0 6px 20px rgba(27,67,50,0.08); }
+    .contact-box span { font-size:0.92rem; color:#d8f3dc; }
+    .contact-box a { color:#fff; text-decoration:none; font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1.15rem; background:var(--mid); padding:0.5rem 1.1rem; border-radius:8px; white-space:nowrap; }
+    
+    /* สไตล์สำหรับส่วนวิดีโอขั้นตอนการจองคิว */
+    .video-wrap { width:100%; background:#000; border-radius:12px; overflow:hidden; border:1px solid var(--border); margin-top:0.5rem; }
+    .video-wrap video { width:100%; max-height:540px; display:block; outline:none; object-fit:cover; }
+
     footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2.5rem; font-size:0.9rem; }
   </style>
 </head>
@@ -55,6 +64,7 @@
         <a href="knowledge.html">คลังความรู้</a>
         <a href="screening.html">ประเมินก่อนนวด</a>
         <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="herbs.html">รายการยาสมุนไพร</a>
         <a href="staff.html">บุคลากร</a>
         <a href="structure.html">โครงสร้างบุคลากร</a>
         <a href="booking.html" class="active">จองคิว</a>
@@ -69,10 +79,7 @@
     </div>
 
     <div class="layout">
-      <div class="card">
-        <img src="images/booking-poster.jpg" alt="โปสเตอร์จองคิวออนไลน์ คลินิกแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี" class="poster-img" />
-      </div>
-
+      <!-- ฝั่งซ้าย: รายละเอียดการจองคิวและสิทธิ์การรักษา -->
       <div class="card">
         <span class="pill">เริ่มตั้งแต่เดือนธันวาคม 2569 เป็นต้นไป</span>
         <h2>รายละเอียดการจองคิวและสิทธิ์การรักษา</h2>
@@ -92,6 +99,19 @@
             <p>สามารถจองคิวผ่าน QR Code นี้หรือ Walk in และต้องชำระเงินเองทุกกรณี</p>
           </div>
         </div>
+      </div>
+
+      <!-- ฝั่งขวา: วิดีโอขั้นตอนการจองคิว + ปุ่มกด -->
+      <div class="card">
+        <span class="pill">วิดีโอแนะนำ</span>
+        <h2>ขั้นตอนการจองคิวออนไลน์</h2>
+        <p class="sub">กดปุ่มเล่นเพื่อดูวิธีการจองคิวทีละขั้นตอนอย่างละเอียด</p>
+        <div class="video-wrap">
+          <video controls autoplay loop muted playsinline preload="metadata" poster="images/booking-poster.png">
+            <source src="videos/booking-guide1.mp4" type="video/mp4">
+            เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ HTML5
+          </video>
+        </div>
 
         <div class="action-row">
           <a href="https://sankhaburihos.moph.go.th/sankhaburiwellness/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -101,20 +121,21 @@
             ทำแบบประเมินก่อนนวด
           </a>
         </div>
-
-        <div class="contact-box">
-          <div>
-            <div><strong>ติดต่อสอบถามข้อมูลเพิ่มเติม</strong></div>
-            <span>คลินิกแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</span>
-          </div>
-          <a href="tel:0823653456">082-365-3456</a>
-        </div>
       </div>
+    </div>
+
+    <!-- ด้านล่างเต็มความกว้าง: ติดต่อสอบถาม -->
+    <div class="contact-box">
+      <div>
+        <div><strong>ติดต่อสอบถามข้อมูลเพิ่มเติม</strong></div>
+        <span>คลินิกแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</span>
+      </div>
+      <a href="tel:0823653456">082-365-3456</a>
     </div>
   </main>
 
   <footer>
-    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong></p>
   </footer>
   <script src="data.js"></script>
   <script>
