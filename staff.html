@@ -9,11 +9,10 @@
     :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
-    h1,h2,h3,.btn { font-family:'Prompt','Sarabun',sans-serif; }
+    h1,h2,h3,.btn,.view-btn { font-family:'Prompt','Sarabun',sans-serif; }
     header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
     .nav-wrap { max-width:1180px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
-    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; }
     nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
     nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
     nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
@@ -35,13 +34,26 @@
     .section-title span { background:var(--soft); color:var(--dark); font-size:0.82rem; font-weight:600; padding:0.2rem 0.7rem; border-radius:999px; }
 
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:1rem; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem; box-shadow:0 5px 16px rgba(27,67,50,0.05); display:flex; align-items:flex-start; gap:0.9rem; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem; box-shadow:0 5px 16px rgba(27,67,50,0.05); display:flex; align-items:flex-start; gap:0.9rem; cursor:pointer; transition:transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(27,67,50,0.12); border-color:var(--mid); }
     .avatar-wrap { width:64px; height:64px; border-radius:12px; background:var(--soft); color:var(--dark); display:grid; place-items:center; font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1.1rem; flex-shrink:0; overflow:hidden; border:1px solid var(--border); position:relative; }
     .avatar-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-    .card-body { display:grid; gap:0.3rem; }
+    .card-body { display:grid; gap:0.3rem; flex:1; }
     .pill { display:inline-block; background:var(--soft); color:var(--dark); font-size:0.76rem; font-weight:600; padding:0.18rem 0.6rem; border-radius:999px; width:fit-content; }
     .card h3 { color:var(--dark); font-size:1.05rem; }
     .role { color:var(--text); font-size:0.92rem; font-weight:500; }
+    .view-btn { margin-top:0.3rem; width:fit-content; white-space:nowrap; border:1px solid var(--mid); background:var(--soft); color:var(--dark); font-size:0.8rem; font-weight:600; padding:0.3rem 0.78rem; border-radius:8px; cursor:pointer; transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+    .view-btn:hover, .card:hover .view-btn { background:var(--dark); color:#fff; border-color:var(--dark); }
+
+    .staff-modal { position:fixed; inset:0; background:rgba(15,35,26,0.78); display:none; place-items:center; padding:1.25rem; z-index:90; }
+    .staff-modal.open { display:grid; }
+    .staff-modal-box { background:#fff; border-radius:16px; padding:1.4rem; max-width:440px; width:100%; text-align:center; display:grid; gap:0.65rem; box-shadow:0 20px 45px rgba(0,0,0,0.28); }
+    .staff-modal-box img { width:100%; max-height:360px; object-fit:contain; border-radius:12px; background:#f4f8f5; border:1px solid var(--border); }
+    .staff-modal-name { color:var(--dark); font-family:'Prompt','Sarabun',sans-serif; font-size:1.2rem; font-weight:700; }
+    .staff-modal-role { color:var(--text); font-size:0.95rem; font-weight:600; }
+    .staff-modal-unit { color:var(--muted); font-size:0.88rem; }
+    .staff-modal-close { margin:0.45rem auto 0; border:none; background:var(--dark); color:#fff; font-family:'Prompt','Sarabun',sans-serif; font-weight:600; padding:0.5rem 1.4rem; border-radius:10px; cursor:pointer; }
+    .staff-modal-close:hover { background:var(--mid); }
 
     .empty { background:#fff; border:1px dashed var(--border); border-radius:12px; padding:1.5rem; text-align:center; color:var(--muted); display:none; }
     footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2rem; font-size:0.9rem; }
@@ -51,14 +63,15 @@
   <header>
     <div class="nav-wrap">
       <a href="index.html" class="brand">
-        <img src="images/logo-1.png" style="width:42px; height:42px; object-fit:contain;" />
-        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong>
+        <img src="images/logo-1.png" alt="โลโก้คลินิก" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
       </a>
       <nav>
         <a href="index.html">หน้าหลัก</a>
         <a href="knowledge.html">คลังความรู้</a>
         <a href="screening.html">ประเมินก่อนนวด</a>
         <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="herbs.html">รายการยาสมุนไพร</a>
         <a href="staff.html" class="active">บุคลากร</a>
         <a href="structure.html">โครงสร้างบุคลากร</a>
         <a href="booking.html">จองคิว</a>
@@ -88,8 +101,18 @@
     <div id="emptyBox" class="empty">ไม่พบรายชื่อบุคลากรที่ตรงกับคำค้นหาหรือหมวดหมู่ที่เลือก</div>
   </main>
 
+  <div id="staffModal" class="staff-modal" onclick="if(event.target === this) closeStaffModal()">
+    <div class="staff-modal-box">
+      <img id="smImg" src="" alt="" />
+      <div id="smName" class="staff-modal-name"></div>
+      <div id="smRole" class="staff-modal-role"></div>
+      <div id="smUnit" class="staff-modal-unit"></div>
+      <button type="button" class="staff-modal-close" onclick="closeStaffModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
   <footer>
-    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</strong>โรงพยาบาลสรรคบุรี
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก</strong> โรงพยาบาลสรรคบุรี</p>
   </footer>
 
   <script src="data.js"></script>
@@ -98,7 +121,6 @@
       document.getElementById('siteName').textContent = CLINIC_INFO.name;
     }
 
-    // ใส่พาธรูปใน photo เช่น "images/staff/sarawoot.jpg" ได้เลย หากยังไม่ใส่จะขึ้นตัวอักษรย่อแทน
     const STAFF_GROUPS = [
       {
         group: 'บริหาร',
@@ -153,23 +175,32 @@
         group: 'ผู้ช่วยและสนับสนุน',
         title: 'ผู้ช่วยแพทย์แผนไทยและงานสนับสนุน',
         items: [
-          { name: '1. นายเฉลิม เอกอำไพ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-3.jpg' },
-          { name: '2. นางสาวอำไพร เสือทับ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-5.jpg' },
-          { name: '3. นางสาววรษา บุญเสริม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-2.jpg' },
-          { name: '4. นางสาวเตือนใจ เทพแก้ว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-10.jpg' },
-          { name: '5. นางสาวเพ็ญภักมน เที่ยงธรรม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-7.jpg' },
-          { name: '6. นางสาวพัสส์นันท์ เดชพุ่มไสว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-6.jpg' },
-          { name: '7. นางสาวอุษา ด้วงปาน', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-11.jpg' },
-          { name: '8. นางสาวสิริพร โพธิ์อินทร์', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-4.jpg' },
-          { name: '9. นายทนงศักดิ์ พุ่นพ่วง', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-9.jpg' },
-          { name: '10. นางจรูญลักษณ์ ดาราภา', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-12.jpg' },
-          { name: '11. นางสาวทิติมา แท่นขำ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-8.jpg' },
+          { name: 'นายเฉลิม เอกอำไพ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-3.jpg' },
+          { name: 'นางสาวอำไพร เสือทับ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-5.jpg' },
+          { name: 'นางสาววรษา บุญเสริม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-2.jpg' },
+          { name: 'นางสาวเตือนใจ เทพแก้ว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-10.jpg' },
+          { name: 'นางสาวเพ็ญภักมน เที่ยงธรรม', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-7.jpg' },
+          { name: 'นางสาวพัสส์นันท์ เดชพุ่มไสว', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-6.jpg' },
+          { name: 'นางสาวอุษา ด้วงปาน', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-11.jpg' },
+          { name: 'นางสาวสิริพร โพธิ์อินทร์', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-4.jpg' },
+          { name: 'นายทนงศักดิ์ พุ่นพ่วง', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-9.jpg' },
+          { name: 'นางจรูญลักษณ์ ดาราภา', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-12.jpg' },
+          { name: 'นางสาวทิติมา แท่นขำ', role: 'ผู้ช่วยแพทย์แผนไทย', unit: 'ผู้ช่วยแพทย์แผนไทย', photo: 'images/staff-8.jpg' }
         ]
       }
     ];
 
     let activeGroup = 'all';
     let searchQuery = '';
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
     function getInitials(name) {
       const clean = name.replace(/^\d+\.\s*/, '').replace(/^(นาย|นางสาว|นาง)\s*/, '').trim();
@@ -178,13 +209,34 @@
 
     function renderAvatar(p) {
       const initials = getInitials(p.name);
-      if (!p.photo) return `<div class="avatar-wrap">${initials}</div>`;
+      if (!p.photo) return `<div class="avatar-wrap">${esc(initials)}</div>`;
       return `
         <div class="avatar-wrap">
-          <img src="${p.photo}" alt="${p.name}" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
-          <span>${initials}</span>
+          <img src="${esc(p.photo)}" alt="${esc(p.name)}" onload="this.nextElementSibling.style.display='none';" onerror="this.style.display='none';" />
+          <span>${esc(initials)}</span>
         </div>
       `;
+    }
+
+    function openStaffModalFromCard(cardEl) {
+      if (!cardEl) return;
+      const img = document.getElementById('smImg');
+      const photo = cardEl.dataset.photo || '';
+      if (photo) {
+        img.src = photo;
+        img.alt = cardEl.dataset.name || '';
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+      document.getElementById('smName').textContent = cardEl.dataset.name || '';
+      document.getElementById('smRole').textContent = cardEl.dataset.role || '';
+      document.getElementById('smUnit').textContent = cardEl.dataset.unit || '';
+      document.getElementById('staffModal').classList.add('open');
+    }
+
+    function closeStaffModal() {
+      document.getElementById('staffModal').classList.remove('open');
     }
 
     function renderStaff() {
@@ -207,17 +259,29 @@
           return `
             <section class="section-block">
               <div class="section-title">
-                <h2>${sec.title}</h2>
+                <h2>${esc(sec.title)}</h2>
                 <span>${matched.length} รายการ</span>
               </div>
               <div class="grid">
                 ${matched.map(p => `
-                  <article class="card">
+                  <article
+                    class="card"
+                    data-photo="${esc(p.photo || '')}"
+                    data-name="${esc(p.name)}"
+                    data-role="${esc(p.role)}"
+                    data-unit="${esc(p.unit)}"
+                    onclick="openStaffModalFromCard(this)"
+                  >
                     ${renderAvatar(p)}
                     <div class="card-body">
-                      <span class="pill">${p.unit}</span>
-                      <h3>${p.name}</h3>
-                      <div class="role">${p.role}</div>
+                      <span class="pill">${esc(p.unit)}</span>
+                      <h3>${esc(p.name)}</h3>
+                      <div class="role">${esc(p.role)}</div>
+                      <button
+                        type="button"
+                        class="view-btn"
+                        onclick="event.stopPropagation(); openStaffModalFromCard(this.closest('.card'));"
+                      >ดูข้อมูลและรูปภาพ</button>
                     </div>
                   </article>
                 `).join('')}
@@ -243,6 +307,10 @@
     document.getElementById('searchInput').addEventListener('input', e => {
       searchQuery = e.target.value;
       renderStaff();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeStaffModal();
     });
 
     renderStaff();
