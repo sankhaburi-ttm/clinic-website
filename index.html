@@ -13,7 +13,6 @@
     header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
     .nav-wrap { max-width:1160px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
-    .badge { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--dark),var(--mid)); color:#fff; display:grid; place-items:center; font-weight:700; flex-shrink:0; }
     nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
     nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
     nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
@@ -31,7 +30,19 @@
     .btn-gold { background:#e9b93b; color:#18221c; }
     .btn-light { border:1.5px solid rgba(255,255,255,0.65); color:#fff; }
     .btn-soft { background:#eef7f0; color:var(--dark); border:1px solid var(--border); }
-    main { max-width:1160px; margin:0 auto; padding:2.5rem 1.25rem; }
+
+    .hours-wrap { max-width:1160px; margin:1.75rem auto 0; padding:0 1.25rem; }
+    .hours-card { background:var(--card); border:1px solid var(--border); border-left:5px solid var(--mid); border-radius:var(--radius); padding:1.25rem 1.35rem; box-shadow:0 6px 20px rgba(27,67,50,0.06); display:grid; gap:0.9rem; }
+    .hours-head { display:flex; align-items:baseline; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; }
+    .hours-head h2 { color:var(--dark); font-size:1.25rem; }
+    .hours-head span { color:var(--muted); font-size:0.9rem; }
+    .hours-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0.8rem; }
+    .hours-item { background:#f7fbf8; border:1px solid var(--border); border-radius:12px; padding:0.85rem 1rem; display:grid; gap:0.25rem; }
+    .hours-day { display:inline-block; width:fit-content; background:var(--soft); color:var(--dark); font-family:'Prompt','Sarabun',sans-serif; font-size:0.82rem; font-weight:600; padding:0.16rem 0.65rem; border-radius:999px; }
+    .hours-time { color:var(--dark); font-family:'Prompt','Sarabun',sans-serif; font-weight:700; font-size:1rem; }
+    .hours-note { color:var(--muted); font-size:0.9rem; }
+
+    main { max-width:1160px; margin:0 auto; padding:2.25rem 1.25rem 2.5rem; }
     .head { border-left:4px solid var(--mid); padding-left:0.85rem; margin-bottom:1.4rem; }
     .head h2 { color:var(--dark); font-size:1.5rem; }
     .head p { color:var(--muted); }
@@ -47,14 +58,18 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <a href="index.html" class="brand"><img src="images/logo-1.png" style="width:42px; height:42px; object-fit:contain;" /><span>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span></a>
-      <nav>
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png" alt="โลโก้คลินิก" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
+      </a>
       <nav>
         <a href="index.html" class="active">หน้าหลัก</a>
         <a href="knowledge.html">คลังความรู้</a>
         <a href="screening.html">ประเมินก่อนนวด</a>
         <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="herbs.html">รายการยาสมุนไพร</a>
         <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
         <a href="booking.html">จองคิว</a>
       </nav>
     </div>
@@ -84,6 +99,32 @@
     </div>
   </section>
 
+  <section class="hours-wrap" aria-label="เวลาทำการคลินิก">
+    <div class="hours-card">
+      <div class="hours-head">
+        <h2>เวลาทำการ</h2>
+        <span>รองรับทั้งในเวลาและนอกเวลาราชการ</span>
+      </div>
+      <div class="hours-grid">
+        <div class="hours-item">
+          <span class="hours-day">จันทร์ - ศุกร์</span>
+          <div class="hours-time">08.30 - 16.30 น.</div>
+          <div class="hours-note">ในเวลาทำการ</div>
+        </div>
+        <div class="hours-item">
+          <span class="hours-day">จันทร์ - ศุกร์</span>
+          <div class="hours-time">16.30 - 20.30 น.</div>
+          <div class="hours-note">นอกเวลาทำการ แผนไทย</div>
+        </div>
+
+        <div class="hours-item">
+          <span class="hours-day">เสาร์ และวันหยุดนักขัตฤกษ์</span>
+          <div class="hours-time">08.30 - 16.30 น.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main>
     <div class="head">
       <h2>เลือกเข้าดูแต่ละหน้าของเว็บไซต์</h2>
@@ -93,8 +134,10 @@
       <div class="card"><div><span class="pill">หน้า 2</span><h3>คลังความรู้</h3><p>บทความนวดเพื่อสุขภาพ นวดเพื่อการรักษา ลูกประคบ และการดูแลหลังนวด</p></div><div><a href="knowledge.html" class="btn btn-soft">เปิดหน้าคลังความรู้</a></div></div>
       <div class="card"><div><span class="pill">หน้า 3</span><h3>ประเมินก่อนนวด</h3><p>เช็กอาการและโรคประจำตัวเบื้องต้นก่อนเข้ารับบริการ</p></div><div><a href="screening.html" class="btn btn-soft">เปิดหน้าประเมินก่อนนวด</a></div></div>
       <div class="card"><div><span class="pill">หน้า 4</span><h3>ท่าฤๅษีดัดตน</h3><p>ท่าบริหารร่างกายแยกตามกลุ่มอาการ คอ บ่า ไหล่ หลัง แขน ขา</p></div><div><a href="exercises.html" class="btn btn-soft">เปิดหน้าท่าฤๅษีดัดตน</a></div></div>
-      <div class="card"><div><span class="pill">หน้า 5</span><h3>ประวัติบุคลากร</h3><p>ข้อมูลพนักงานนวดแผนไทยและแพทย์ผลิตยาแผนไทย</p></div><div><a href="staff.html" class="btn btn-soft">เปิดหน้าประวัติบุคลากร</a></div></div>
-      <div class="card"><div><span class="pill">หน้า 6</span><h3>จองคิวออนไลน์</h3><p>ตรวจสอบเงื่อนไขการใช้สิทธิ์ สแกน QR Code และช่องทางติดต่อจองคิว</p></div><div><a href="booking.html" class="btn btn-soft">เปิดหน้าจองคิว</a></div></div>
+      <div class="card"><div><span class="pill">หน้า 5</span><h3>รายการยาสมุนไพร</h3><p>ข้อมูลรายการยาสมุนไพร</p></div><div><a href="herbs.html" class="btn btn-soft">เปิดหน้ารายการยา</a></div></div>
+      <div class="card"><div><span class="pill">หน้า 6</span><h3>ประวัติบุคลากร</h3><p>ข้อมูลพนักงานนวดแผนไทยและแพทย์ผลิตยาแผนไทย</p></div><div><a href="staff.html" class="btn btn-soft">เปิดหน้าประวัติบุคลากร</a></div></div>
+      <div class="card"><div><span class="pill">หน้า 7</span><h3>โครงสร้างบุคลากร</h3><p>ข้อมูลพนักงานนวดแผนไทยและแพทย์ผลิตยาแผนไทย</p></div><div><a href="structure.html" class="btn btn-soft">เปิดหน้าโครงสร้างบุคลากร</a></div></div>
+      <div class="card"><div><span class="pill">หน้า 8</span><h3>จองคิวออนไลน์</h3><p>ตรวจสอบเงื่อนไขการใช้สิทธิ์ สแกน QR Code และช่องทางติดต่อจองคิว</p></div><div><a href="booking.html" class="btn btn-soft">เปิดหน้าจองคิว</a></div></div>
     </div>
   </main>
 
