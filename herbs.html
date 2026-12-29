@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายการยาสมุนไพร - คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#faf9f6; --card:#fff; --dark:#1b4332; --mid:#2d6a4f; --soft:#d8f3dc; --text:#1f2933; --muted:#52606d; --border:#dce5df; --radius:14px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Sarabun','Prompt',sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    h1,h2,h3,.btn,.filter-btn,.detail-btn,th { font-family:'Prompt','Sarabun',sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .nav-wrap { max-width:1180px; margin:0 auto; padding:0.85rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--dark); font-weight:700; }
+    nav { display:flex; gap:0.35rem; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:var(--text); padding:0.4rem 0.75rem; border-radius:8px; font-size:0.92rem; }
+    nav a:hover, nav a.active { background:var(--soft); color:var(--dark); font-weight:600; }
+
+    main { max-width:1180px; margin:0 auto; padding:2.5rem 1.25rem; display:grid; gap:1.5rem; }
+    .head { border-left:4px solid var(--mid); padding-left:0.85rem; }
+    .head h1 { color:var(--dark); font-size:1.55rem; }
+    .head p { color:var(--muted); }
+
+    .note-box { background:#fff8e6; border:1px solid #f0d799; border-left:4px solid #e9b93b; border-radius:12px; padding:0.9rem 1.1rem; font-size:0.9rem; color:#5c4400; }
+
+    .toolbar { display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .filter-row { display:flex; gap:0.4rem; flex-wrap:wrap; }
+    .filter-btn { border:1px solid var(--border); background:#fff; color:var(--text); padding:0.42rem 0.82rem; border-radius:999px; font-size:0.84rem; cursor:pointer; }
+    .filter-btn.active, .filter-btn:hover { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .search-box { border:1px solid var(--border); background:#fff; border-radius:10px; padding:0.48rem 0.85rem; font-size:0.92rem; min-width:240px; font-family:'Sarabun','Prompt',sans-serif; }
+
+    .group-sections { display:grid; gap:1.5rem; }
+    .group-block { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:0 5px 16px rgba(27,67,50,0.05); }
+    .group-header { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; padding:0.9rem 1.2rem; background:#f2f8f4; border-bottom:1px solid var(--border); border-left:5px solid var(--mid); }
+    .group-header h2 { color:var(--dark); font-size:1.12rem; }
+    .group-count { background:var(--soft); color:var(--dark); font-size:0.82rem; font-weight:600; padding:0.2rem 0.7rem; border-radius:999px; }
+
+    .table-wrap { width:100%; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:780px; }
+    th { background:var(--dark); color:#fff; font-size:0.9rem; font-weight:600; text-align:left; padding:0.78rem 0.9rem; white-space:nowrap; }
+    td { padding:0.8rem 0.9rem; border-bottom:1px solid var(--border); vertical-align:middle; font-size:0.92rem; }
+    tbody tr:last-child td { border-bottom:none; }
+    tbody tr:hover { background:#fafdfb; }
+
+    .herb-thumb { width:72px; height:72px; border-radius:10px; object-fit:cover; display:block; border:1px solid var(--border); background:#f2f7f3; }
+    .herb-fallback { width:72px; height:72px; border-radius:10px; display:grid; place-items:center; font-size:0.75rem; color:var(--muted); border:1px dashed var(--border); background:#f7fbf8; text-align:center; padding:0.25rem; }
+    .herb-name { font-weight:700; color:var(--dark); font-size:0.98rem; }
+    .detail-btn { margin-top:0.35rem; border:1px solid var(--mid); background:#eef7f0; color:var(--dark); font-size:0.78rem; font-weight:600; padding:0.22rem 0.6rem; border-radius:7px; cursor:pointer; }
+    .detail-btn:hover { background:var(--dark); color:#fff; border-color:var(--dark); }
+
+    .empty { background:#fff; border:1px dashed var(--border); border-radius:12px; padding:1.5rem; text-align:center; color:var(--muted); display:none; }
+
+    .modal { position:fixed; inset:0; background:rgba(15,35,26,0.75); display:none; place-items:center; padding:1.25rem; z-index:80; }
+    .modal.open { display:grid; }
+    .modal-box { background:#fff; border-radius:16px; padding:1.35rem; max-width:500px; width:100%; display:grid; gap:0.7rem; box-shadow:0 20px 45px rgba(0,0,0,0.25); max-height:90vh; overflow-y:auto; }
+    .modal-box img { width:100%; max-height:220px; object-fit:cover; border-radius:12px; border:1px solid var(--border); }
+    .modal-box h3 { color:var(--dark); font-size:1.2rem; }
+    .modal-row { background:#f7fbf8; border:1px solid var(--border); border-radius:10px; padding:0.65rem 0.85rem; font-size:0.92rem; }
+    .modal-row strong { color:var(--dark); display:block; margin-bottom:0.15rem; font-family:'Prompt','Sarabun',sans-serif; font-size:0.86rem; }
+    .close-btn { margin-top:0.2rem; border:none; background:var(--dark); color:#fff; font-family:'Prompt','Sarabun',sans-serif; font-weight:600; font-size:0.9rem; padding:0.55rem 1.25rem; border-radius:10px; cursor:pointer; }
+    .close-btn:hover { background:var(--mid); }
+
+    footer { background:var(--dark); color:#e9f5ec; text-align:center; padding:1.5rem 1.25rem; margin-top:2rem; font-size:0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="images/logo-1.png" alt="โลโก้คลินิก" style="width:42px; height:42px; object-fit:contain;" />
+        <span id="siteName">คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</span>
+      </a>
+      <nav>
+        <a href="index.html">หน้าหลัก</a>
+        <a href="knowledge.html">คลังความรู้</a>
+        <a href="screening.html">ประเมินก่อนนวด</a>
+        <a href="exercises.html">ฤๅษีดัดตน</a>
+        <a href="herbs.html" class="active">รายการยาสมุนไพร</a>
+        <a href="staff.html">บุคลากร</a>
+        <a href="structure.html">โครงสร้างบุคลากร</a>
+        <a href="booking.html">จองคิว</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>รายการยาสมุนไพร</h1>
+      <p>ตารางข้อมูลยาสมุนไพรแบ่งตามกลุ่มอาการ คลินิกการแพทย์แผนไทยและแพทย์ทางเลือก โรงพยาบาลสรรคบุรี</p>
+    </div>
+
+    <div class="note-box">
+      <strong>ข้อแนะนำ:</strong> ข้อมูลนี้จัดทำเพื่อการให้ความรู้เบื้องต้น การใช้ยาสมุนไพรควรปรึกษาแพทย์แผนไทยหรือเภสัชกรก่อนใช้ โดยเฉพาะผู้ที่มีโรคประจำตัว สตรีมีครรภ์ หรือผู้ที่รับประทานยาประจำ
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-row" id="filterRow">
+        <button type="button" class="filter-btn active" data-group="all">ทั้งหมด</button>
+        <button type="button" class="filter-btn" data-group="g1">1. ยารักษากลุ่มอาการทางระบบไหลเรียนโลหิต</button>
+        <button type="button" class="filter-btn" data-group="g2">2. ยารักษากลุ่มอาการทางระบบทางเดินอาหาร</button>
+        <button type="button" class="filter-btn" data-group="g3">3. ยารักษากลุ่มอาการทางเดินอาหาร</button>
+        <button type="button" class="filter-btn" data-group="g4">4. ยารักษากลุ่มอาการระบบทางเดินปัสสาวะ</button>
+        <button type="button" class="filter-btn" data-group="g5">5. ยาลดความอยากบุหรี่</button>
+        <button type="button" class="filter-btn" data-group="g6">6. ยาถอนพิษเมาเบื่อ</button>
+        <button type="button" class="filter-btn" data-group="g7">7. ยารักษากลุ่มอื่นๆ</button>
+      </div>
+      <input type="search" id="searchInput" class="search-box" placeholder="ค้นหารายการยา สรรพคุณ หรือวิธีใช้..." />
+    </div>
+
+    <div id="herbGroups" class="group-sections"></div>
+    <div id="emptyBox" class="empty">ไม่พบรายการยาสมุนไพรที่ตรงกับคำค้นหาหรือกลุ่มที่เลือก</div>
+  </main>
+
+  <div id="herbModal" class="modal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <img id="mImg" src="" alt="" style="display:none;" onload="this.style.display='block';" onerror="this.style.display='none';" />
+      <h3 id="mName"></h3>
+      <div class="modal-row"><strong>กลุ่มยา</strong><span id="mGroup"></span></div>
+      <div class="modal-row"><strong>สรรพคุณ</strong><span id="mBenefit"></span></div>
+      <div class="modal-row"><strong>รูปแบบยา</strong><span id="mForm"></span></div>
+      <div class="modal-row"><strong>วิธีการรับประทาน / วิธีใช้</strong><span id="mUsage"></span></div>
+      <div class="modal-row"><strong>ข้อควรระวัง</strong><span id="mCaution"></span></div>
+      <button type="button" class="close-btn" onclick="closeModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>คลินิกการแพทย์แผนไทยและแพทย์ทางเลือกโรงพยาบาลสรรคบุรี</strong> • ข้อมูลเพื่อประกอบการให้ความรู้เบื้องต้น</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    if (typeof CLINIC_INFO !== 'undefined' && CLINIC_INFO.name) {
+      document.getElementById('siteName').textContent = CLINIC_INFO.name;
+    }
+    const HERB_GROUPS = [
+      {
+        id: 'g1',
+        title: 'กลุ่มที่ 1: ยารักษากลุ่มอาการทางระบบไหลเรียนโลหิต(กลุ่มยาแก้ลมกองละเอียด)',
+        items: [
+          {
+            name: 'ยาหอมเทพจิตร',
+            photo: 'images/f-1.jpg',
+            benefit: 'แก้ลมกองละเอียด ได้แก่ อาการหน้ามืดตาลาย สวิงสวาย',
+            form: 'ยาผง / ยาเม็ด',
+            usage: 'นำผงยา 1 ก.ละลายน้ำอุ่น ทานตอนตื่นนอน,11.00น.,17.00น.',
+          },
+          {
+            name: 'ยาหอมนวโกฐ',
+            photo: 'images/f-2.jpg',
+            benefit: 'แก้ลมวิงเวียน คลื่นเหียน อาเจียน',
+            form: 'ยาผง / ยาเม็ด',
+            usage: 'นำผงยา 1 ก.ละลายน้ำอุ่น ทานตอนตื่นนอน,11.00น.,17.00น.',
+          },
+          {
+            name: 'ยาหอมทิพโอสถ',
+            photo: 'images/f-3.jpg',
+            benefit: 'แก้ลมวิงเวียน',
+            form: 'ยาผง / ยาเม็ด',
+            usage: 'นำผงยา 1 ก.ละลายน้ำอุ่น ทานตอนตื่นนอน,11.00น.,17.00น.',
+          },
+          {
+            name: 'ยาหอมอินทจักร์',
+            photo: 'images/f-4.jpg',
+            benefit: 'แก้ลมบาดทะจิต,แก้คลื่นเหียนอาเจียน,แก้ลมจุกเสียด',
+            form: 'ยาผง / ยาเม็ด',
+            usage: 'นำผงยา 1 ก.ละลายน้ำอุ่น ทานตอนตื่นนอน,11.00น.,17.00น.',
+          }
+
+        ]
+      },
+      {
+        id: 'g2',
+        title: 'กลุ่มที่ 2: ยารักษากลุ่มอาการทางระบบทางเดินอาหาร(กลุ่มยาขับลม(บรรเทาอาการท้องอืดท้องเฟ้อ)',
+        items: [
+          {
+            name: 'ยาเบญจกูล',
+            photo: 'images/f-19.jpg',
+            benefit: 'บรรเทาอาการท้องอืด ท้องเฟ้อ ',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ1-2เม็ด วันละ3ครั้ง หลังอาหาร',
+          },
+          {
+            name: 'ยาขมิ้นชัน',
+            photo: 'images/f-6.jpg',
+            benefit: 'บรรเทาอาการท้องอืด ท้องเฟ้อ',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ2เม็ด วันละ4 ครั้ง หลังอาหาร เช้า กลางวัน เย็น ก่อนนอน ',
+          },
+          {
+            name: 'ยาธาตุบรรจบ',
+            photo: 'images/f-7.jpg',
+            benefit: 'บรรเทาอาการท้องอืด ท้องเฟ้อ ',
+            form: 'ยาแคปซูล',
+            usage: 'ผู้ใหญ่ครั้งละ 2 เม็ด วันละ 3 ครั้ง ก่อนอาหารเมื่อมีอาการ',
+          },
+          {
+            name: 'ยาธาตุอบเชย',
+            photo: 'images/f-8.jpg',
+            benefit: 'บรรเทาอาการท้องอืด ท้องเฟ้อ ',
+            form: 'ยาน้ำ',
+            usage: 'ทานครั้งละ 15-30 มล.วันละ 3ครั้ง หลังอาหาร',
+          },
+        ]
+      },
+      {
+        id: 'g3',
+        title: 'กลุ่มที่ 3: ยารักษากลุ่มอาการทางเดินอาหาร(กลุ่มยาขับลม บรรเทาอาการท้องผูก)',
+        items: [
+          {
+            name: 'ธรณีสันฑะฆาต ',
+            photo: 'images/f-9.jpg',
+            benefit: 'แก้เถาดาน ท้องผูก',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 1-2 เม็ด ก่อนอาหารเช้าและก่อนนอน',
+          },
+          {
+            name: 'ยามะขามแขก',
+            photo: 'images/f-10.jpg',
+            benefit: 'บรรเทาอาการท้องผูก',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 2-3 เม็ดก่อนนอน',
+          }
+        ]
+      },
+      {
+        id: 'g4',
+        title: 'กลุ่มที่ 4: ยารักษากลุ่มอาการระบบทางเดินปัสสาวะ',
+        items: [
+          {
+            name: 'ยากระเจี๊ยบแดง',
+            photo: 'images/f-11.jpg',
+            benefit: 'ขับปัสสาวะ แก้ขัดเบา',
+            form: 'ชาชง',
+            usage: 'ครั้งละ 1 ซอง ชงน้ำร้อน 120-200 มล.วันละ 3 ครั้ง หลังอาหาร',
+          },
+          {
+            name: 'ยาหญ้าหนวดแมว',
+            photo: 'images/f-22.png',
+            benefit: 'ขับปัสสาวะ แก้ขัดเบา ขัดนิ่วขนาดเล็ก',
+            form: 'ชาชง',
+            usage: 'ครั้งละ 1 ซอง ชงน้ำร้อน 120-200 มล.วันละ 2-3 ครั้ง หลังอาหาร',
+          }
+        ]
+      },
+      {
+        id: 'g5',
+        title: 'กลุ่มที่ 5: ยาลดความอยากบุหรี่',
+        items: [
+          {
+            name: 'ยาหญ้าดอกขาว',
+            photo: 'images/f-13.jpg',
+            benefit: 'ลดความอยากบุหรี่',
+            form: 'ชาชง',
+            usage: 'ทานครั้งละ 2 ซอง ชงชาในน้ำร้อน 120-200 มล.หลังอาหาร วันละ 3-4 ครั้ง',
+          }
+        ]
+      },
+      {
+        id: 'g6',
+        title: 'กลุ่มที่ 6: ยาถอนพิษเมาเบื่อ ',
+        items: [
+          {
+            name: 'ยารางจืด',
+            photo: 'images/f-14.jpg',
+            benefit: 'ถอนพิษเมาเบื่อ',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 1 เม็ด วันละ 3 ครั้ง ก่อนอาหาร',
+          }
+        ]
+      },
+      {
+        id: 'g7',
+        title: 'กลุ่มที่ 7: ยารักษากลุ่มอื่นๆ',
+        items: [
+          {
+            name: 'ยาฟ้าทลายโจร',
+            photo: 'images/f-15.jpg',
+            benefit: 'ใช้กับผู้ป่วยโรคโควิด 19 ที่ไม่รุนแรง',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 2 เม็ด วันละ 4 ครั้ง หลังอาหาร เช้า กลางวัน เย็นและก่อนนอน',
+          },
+          {
+            name: 'ยาศุขไสยาศน์',
+            photo: 'images/f-20.jpg',
+            benefit: 'ช่วยให้นอนหลับ เจริญอาหาร ',
+            form: 'ยาแคปซูล',
+            usage: 'นอนไม่หลับ:ทานครั้งละ 1-4 เม็ด  วันละ 1 ครั้ง ก่อนนอนเบื่อ เบื่ออาหาร:ทานครั้งละ 1-4 เม็ด วันละ 1-2 ครั้ง ก่อนอาหาร',
+         },
+         {
+            name: 'ยาตรีผลา : ยาเบญจผลา',
+            photo: 'images/f-16.jpg',
+            benefit: 'ต้านอนุมูลอิสระ เสริมสร้างภูมิต้านทาน',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 3 เม็ด ก่อนอาหารเช้าและก่อนนอน',
+         },
+         {
+            name: 'ยาอายุวัฒนะ',
+            photo: 'images/f-17.jpg',
+            benefit: 'บำรุงร่างกาย ป้องกันมะเร็งต่อมน้ำเหลือง บรรเทา อาการปวดเมื่อย',
+            form: 'ยาแคปซูล',
+            usage: 'ทานครั้งละ 3 เม็ด ก่อนนอน',
+         }
+        ]
+      }
+    ];
+
+    let activeGroup = 'all';
+    let searchQuery = '';
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderGroups() {
+      const q = searchQuery.trim().toLowerCase();
+      const container = document.getElementById('herbGroups');
+      const emptyBox = document.getElementById('emptyBox');
+      let totalMatched = 0;
+
+      const html = HERB_GROUPS
+        .filter(g => activeGroup === 'all' || g.id === activeGroup)
+        .map(g => {
+          const matched = g.items.filter(item =>
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.benefit.toLowerCase().includes(q) ||
+            item.form.toLowerCase().includes(q) ||
+            item.usage.toLowerCase().includes(q) ||
+            g.title.toLowerCase().includes(q)
+          );
+          if (!matched.length) return '';
+          totalMatched += matched.length;
+
+          const rows = matched.map(item => `
+            <tr>
+              <td>
+                <img
+                  src="${esc(item.photo)}"
+                  alt="${esc(item.name)}"
+                  class="herb-thumb"
+                  onerror="this.outerHTML='<div class=&quot;herb-fallback&quot;>ไม่มีรูป</div>';"
+                />
+              </td>
+              <td>
+                <div class="herb-name">${esc(item.name)}</div>
+                <button
+                  type="button"
+                  class="detail-btn"
+                  data-group-title="${esc(g.title)}"
+                  data-name="${esc(item.name)}"
+                  data-photo="${esc(item.photo)}"
+                  data-benefit="${esc(item.benefit)}"
+                  data-form="${esc(item.form)}"
+                  data-usage="${esc(item.usage)}"
+                  data-caution="${esc(item.caution)}"
+                  onclick="openHerbModalFromBtn(this)"
+                >รายละเอียด</button>
+              </td>
+              <td>${esc(item.benefit)}</td>
+              <td>${esc(item.form)}</td>
+              <td>${esc(item.usage)}</td>
+            </tr>
+          `).join('');
+
+          return `
+            <section class="group-block">
+              <div class="group-header">
+                <h2>${esc(g.title)}</h2>
+                <span class="group-count">${matched.length} รายการ</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:96px;">รูปภาพ</th>
+                      <th style="min-width:190px;">รายการ</th>
+                      <th style="min-width:210px;">สรรพคุณ</th>
+                      <th style="min-width:140px;">รูปแบบยา</th>
+                      <th style="min-width:220px;">วิธีการรับประทาน</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = html;
+      emptyBox.style.display = totalMatched === 0 ? 'block' : 'none';
+    }
+
+    function openHerbModalFromBtn(btn) {
+      const img = document.getElementById('mImg');
+      const photo = btn.dataset.photo || '';
+      if (photo) {
+        img.src = photo;
+        img.alt = btn.dataset.name || '';
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+      document.getElementById('mGroup').textContent = btn.dataset.groupTitle || '';
+      document.getElementById('mName').textContent = btn.dataset.name || '';
+      document.getElementById('mBenefit').textContent = btn.dataset.benefit || '';
+      document.getElementById('mForm').textContent = btn.dataset.form || '';
+      document.getElementById('mUsage').textContent = btn.dataset.usage || '';
+      document.getElementById('mCaution').textContent = btn.dataset.caution || '';
+      document.getElementById('herbModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('herbModal').classList.remove('open');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeGroup = btn.dataset.group;
+        renderGroups();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderGroups();
+    });
+
+    renderGroups();
+  </script>
+</body>
+</html>
